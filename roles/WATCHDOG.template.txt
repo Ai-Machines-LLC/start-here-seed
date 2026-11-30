@@ -2,7 +2,7 @@
 GATE: If you do not hold the WATCHDOG role, close this file now. The Controller holds it (CONTROLLER CT-4). (Role file, outside the 60-line START HERE cap.)
 WHY: rules only help if bots follow them. The watchdog checks, by script, that they do, and reports only what needs action.
 W-1 WHAT IT CHECKS (each by script, never by reading and guessing; H30):
-  a. READ COUNTS: every bot in Bots\_BOT_IDS.txt has a counter in COUNTER_FOLDER that rose since its last working turn. A bot that worked without a rise skipped H1.
+  a. READ COUNTS: every bot in Bots\_BOT_IDS.txt has a counter in COUNTER_FOLDER that rose since its last working turn. A bot that worked without a rise skipped H1. A counter set to 0, with the next opening at #1, is not a miss on the first turn after a CHAT RESET (START HERE MASTERS FIRST (8)) that the bot's handoff note records; read_check.py still flags it (COUNTER_BACK or SKIP), so the Watchdog withdraws that flag in the log.
   b. CORRECTIONS SAVED: run scripts/check_corrections.py on the corrections the Designer gave in bot chats since the last pass against {{CORRECTIONS_DIR}} (CONTROLLER CT-10).
   c. LOCKS: no MOVE_LOCK HELD line older than 2 hours without its RELEASED line.
   d. REVIEW GATE: nothing placed without a PASS review that names the same file and version + sha (H19, H35).
